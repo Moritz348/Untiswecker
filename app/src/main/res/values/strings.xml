@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Untis-Wecker</string>
+    <string name="hint_server">Server (z. B. nessa.webuntis.com)</string>
+    <string name="hint_school">Schule (Login-Name)</string>
+    <string name="hint_user">Benutzername</string>
+    <string name="hint_password">Passwort</string>
+    <string name="hint_lead">Minuten vor der ersten Stunde wecken</string>
+    <string name="save_sync">Speichern &amp; Synchronisieren</string>
+    <string name="syncing">Synchronisiere…</string>
+    <string name="wake_up">Aufstehen!</string>
+    <string name="stop">Aus</string>
+</resources>

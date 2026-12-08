@@ -57,16 +57,19 @@ class UntisCredentials {
     );
   }
 
-  Map<String, String> toJson() =>
-      {'server': server, 'school': school, 'user': user, 'key': key};
+  Map<String, String> toJson() => {
+    'server': server,
+    'school': school,
+    'user': user,
+    'key': key,
+  };
 
-  factory UntisCredentials.fromJson(Map<String, dynamic> j) =>
-      UntisCredentials(
-        server: j['server'] as String,
-        school: j['school'] as String,
-        user: j['user'] as String,
-        key: j['key'] as String,
-      );
+  factory UntisCredentials.fromJson(Map<String, dynamic> j) => UntisCredentials(
+    server: j['server'] as String,
+    school: j['school'] as String,
+    user: j['user'] as String,
+    key: j['key'] as String,
+  );
 }
 
 class UntisException implements Exception {
@@ -87,7 +90,7 @@ class Timetable {
 /// Read-only WebUntis client. It only logs in, reads and logs out.
 class UntisClient {
   UntisClient(this.credentials, {http.Client? client})
-      : _http = client ?? http.Client();
+    : _http = client ?? http.Client();
 
   final UntisCredentials credentials;
   final http.Client _http;
@@ -99,12 +102,11 @@ class UntisClient {
       Uri.https(credentials.server, '/WebUntis/$path', query);
 
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-        if (_cookies.isNotEmpty)
-          'Cookie':
-              _cookies.entries.map((e) => '${e.key}=${e.value}').join('; '),
-      };
+    'Content-Type': 'application/json',
+    'X-Requested-With': 'XMLHttpRequest',
+    if (_cookies.isNotEmpty)
+      'Cookie': _cookies.entries.map((e) => '${e.key}=${e.value}').join('; '),
+  };
 
   Future<({dynamic result, http.Response response})> _rpc(
     String path,
@@ -234,28 +236,25 @@ class UntisClient {
   }
 
   static List<Lesson> parseLessons(List<dynamic> raw) => [
-        for (final entry in raw)
-          () {
-            final date = entry['date'] as int;
-            final subjects = entry['su'] as List? ?? const [];
-            final subject = subjects.isEmpty
-                ? (entry['lstext'] as String? ?? '')
-                : (subjects.first['longname'] ??
-                    subjects.first['name'] ??
-                    '') as String;
-            return Lesson(
-              date: DateTime(date ~/ 10000, date ~/ 100 % 100, date % 100),
-              startMinutes: _minutes(entry['startTime']),
-              subject: subject,
-              cancelled: entry['code'] == 'cancelled',
-            );
-          }(),
-      ];
+    for (final entry in raw)
+      () {
+        final date = entry['date'] as int;
+        final subjects = entry['su'] as List? ?? const [];
+        final subject = subjects.isEmpty
+            ? (entry['lstext'] as String? ?? '')
+            : (subjects.first['longname'] ?? subjects.first['name'] ?? '')
+                  as String;
+        return Lesson(
+          date: DateTime(date ~/ 10000, date ~/ 100 % 100, date % 100),
+          startMinutes: _minutes(entry['startTime']),
+          subject: subject,
+          cancelled: entry['code'] == 'cancelled',
+        );
+      }(),
+  ];
 
   static List<int> parseStartTimes(List<dynamic> days) => {
-        for (final day in days)
-          for (final unit in day['timeUnits'] as List)
-            _minutes(unit['startTime']),
-      }.toList()
-        ..sort();
+    for (final day in days)
+      for (final unit in day['timeUnits'] as List) _minutes(unit['startTime']),
+  }.toList()..sort();
 }

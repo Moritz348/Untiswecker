@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'sync.dart';
+import 'updater.dart';
 
 const _checkId = 42;
 const _taskName = 'com.moritz348.untiswecker.check';
@@ -21,6 +22,7 @@ Future<void> _runInBackground() async {
   DartPluginRegistrant.ensureInitialized();
   await Alarm.init();
   await syncNow();
+  await checkForUpdateInBackground();
 }
 
 /// Android: exact wake-up that also fires while the phone sleeps.
@@ -43,14 +45,14 @@ void workDispatcher() {
 }
 
 Future<void> _scheduleNext() => AndroidAlarmManager.oneShot(
-      checkInterval(DateTime.now()),
-      _checkId,
-      androidCheck,
-      exact: true,
-      allowWhileIdle: true,
-      wakeup: true,
-      rescheduleOnReboot: true,
-    );
+  checkInterval(DateTime.now()),
+  _checkId,
+  androidCheck,
+  exact: true,
+  allowWhileIdle: true,
+  wakeup: true,
+  rescheduleOnReboot: true,
+);
 
 Future<void> startBackgroundChecks() async {
   if (Platform.isAndroid) {

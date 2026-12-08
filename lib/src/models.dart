@@ -16,18 +16,18 @@ class Lesson {
   final bool cancelled;
 
   Map<String, dynamic> toJson() => {
-        'date': date.toIso8601String(),
-        'start': startMinutes,
-        'subject': subject,
-        'cancelled': cancelled,
-      };
+    'date': date.toIso8601String(),
+    'start': startMinutes,
+    'subject': subject,
+    'cancelled': cancelled,
+  };
 
   factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
-        date: DateTime.parse(j['date'] as String),
-        startMinutes: j['start'] as int,
-        subject: j['subject'] as String? ?? '',
-        cancelled: j['cancelled'] as bool? ?? false,
-      );
+    date: DateTime.parse(j['date'] as String),
+    startMinutes: j['start'] as int,
+    subject: j['subject'] as String? ?? '',
+    cancelled: j['cancelled'] as bool? ?? false,
+  );
 }
 
 /// Lesson start time (minutes after midnight) -> exact alarm times.
@@ -38,3 +38,6 @@ String formatMinutes(int minutes) {
   return '${(m ~/ 60).toString().padLeft(2, '0')}:'
       '${(m % 60).toString().padLeft(2, '0')}';
 }
+
+bool sameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;

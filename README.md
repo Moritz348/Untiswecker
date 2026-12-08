@@ -17,11 +17,28 @@ How alarms are chosen:
 - Alarms are planned 7 days ahead.
 - The timetable is checked every 30 minutes, and every 15 minutes between 04:00 and 09:00. If checking fails, the alarms from the last successful check stay, and you are notified after 24 hours.
 
+## Customising
+
+Everything is under **Settings**:
+
+- **Sound:** the phone's default alarm, five built-in tones, any alarm or ring tone on the phone, or your own audio file. Tap ▶ to listen first.
+- **Volume, fade-in, vibration, "always this loud"** (rings even if the phone is turned down).
+- **Snooze:** off or 3–15 minutes, from the ring screen or the notification.
+- **Alarm title** shown while ringing.
+- **Days:** choose the weekdays that get alarms.
+- **Holiday pause:** no alarms up to a date you pick.
+- **Change notices:** a notification when today's or tomorrow's first lesson moves or is cancelled, with the new alarm time.
+- **Appearance:** language, light/dark theme and colour.
+
+On the home screen, tap a coming alarm to skip just that one. Tap it again to bring it back.
+
 Some phone makers stop background apps anyway. If checks stop happening, see <https://dontkillmyapp.com>.
 
 ## Updates
 
-**Settings → App update** installs the latest GitHub release. Pushing a change to `main` builds a new release automatically.
+The app looks for a new GitHub release when it opens and a few times a day in the background. When there is one, you get a notification and a banner on the home screen. Tap it to see what changed and install it. The first time, Android asks you to allow "Install unknown apps" for Untiswecker. Your alarms and settings stay. You can also check by hand under **Settings → App**, or turn automatic checks off there.
+
+Pushing a change to `main` builds a new release (`v1.1.<run>`) automatically. Its notes list the commit messages since the last release, and the app shows them before installing.
 
 Once, add two secrets under *Repository → Settings → Secrets and variables → Actions*:
 

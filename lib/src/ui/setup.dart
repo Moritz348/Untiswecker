@@ -49,8 +49,10 @@ class _SetupPageState extends State<SetupPage> {
     );
     if (credentials == null) {
       setState(
-        () => _error =
-            tr('Fill in all four fields.', 'Fülle alle vier Felder aus.'),
+        () => _error = tr(
+          'Fill in all four fields.',
+          'Fülle alle vier Felder aus.',
+        ),
       );
       return;
     }
@@ -79,17 +81,17 @@ class _SetupPageState extends State<SetupPage> {
   @override
   Widget build(BuildContext context) {
     Widget field(TextEditingController c, String label) => Padding(
-          padding: const EdgeInsets.only(top: 12),
-          child: TextField(
-            controller: c,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: label,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-        );
+      padding: const EdgeInsets.only(top: 12),
+      child: TextField(
+        controller: c,
+        autocorrect: false,
+        enableSuggestions: false,
+        decoration: InputDecoration(
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
+      ),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(tr('Connect WebUntis', 'WebUntis verbinden'))),
       body: ListView(
@@ -152,19 +154,19 @@ class _ScanPageState extends State<_ScanPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(tr('Scan QR code', 'QR-Code scannen'))),
-        body: MobileScanner(
-          onDetect: (capture) {
-            if (_done) return;
-            for (final code in capture.barcodes) {
-              final credentials = UntisCredentials.fromQr(code.rawValue ?? '');
-              if (credentials != null) {
-                _done = true;
-                Navigator.of(context).pop(credentials);
-                return;
-              }
-            }
-          },
-        ),
-      );
+    appBar: AppBar(title: Text(tr('Scan QR code', 'QR-Code scannen'))),
+    body: MobileScanner(
+      onDetect: (capture) {
+        if (_done) return;
+        for (final code in capture.barcodes) {
+          final credentials = UntisCredentials.fromQr(code.rawValue ?? '');
+          if (credentials != null) {
+            _done = true;
+            Navigator.of(context).pop(credentials);
+            return;
+          }
+        }
+      },
+    ),
+  );
 }

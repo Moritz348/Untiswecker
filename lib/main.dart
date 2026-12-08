@@ -9,6 +9,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
   await Alarm.init();
-  await Store.open(); // Loads the chosen language.
-  runApp(const UntisweckerApp());
+  final store = await Store.open(); // Loads the language and theme.
+  runApp(UntisweckerApp(store: store));
 }
